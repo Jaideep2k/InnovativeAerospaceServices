@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Honeypot from "@/components/forms/Honeypot";
+import { trackEvent } from "@/lib/analytics";
+import { looksAutomated } from "@/lib/spam";
 
 type Status = "idle" | "loading" | "success" | "error";
 
@@ -37,6 +39,7 @@ export default function TestimonialForm() {
       const data = await res.json().catch(() => null);
       if (!res.ok) throw new Error(data?.error ?? "Something went wrong sending your review.");
       setPublished(Boolean(data?.published));
+      if (!looksAutomated({ website: trap, startedAt })) trackEvent("testimonial_submit");
       setStatus("success");
       router.refresh();
     } catch (err) {

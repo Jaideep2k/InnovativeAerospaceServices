@@ -4,6 +4,8 @@ import { useRef, useState } from "react";
 import { wireCatalog, findWire } from "@/lib/wireCatalog";
 import { site } from "@/lib/site";
 import Honeypot from "@/components/forms/Honeypot";
+import { trackEvent } from "@/lib/analytics";
+import { looksAutomated } from "@/lib/spam";
 
 /**
  * One line of the IAS order template (WIRE CODE · LENGTH (") · WIRE TYPE · QTY).
@@ -91,6 +93,8 @@ export default function LaserWireOrderForm() {
         const data = await res.json().catch(() => null);
         throw new Error(data?.error ?? "Something went wrong sending your request.");
       }
+      // Bots also get a success response, so only count real people as leads.
+      if (!looksAutomated({ website: trap, startedAt })) trackEvent("laser_wire_order_submit");
       setStatus("success");
     } catch (err) {
       setStatus("error");

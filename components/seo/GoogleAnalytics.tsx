@@ -1,5 +1,6 @@
 import Script from "next/script";
 import { site } from "@/lib/site";
+import AnalyticsEvents from "@/components/seo/AnalyticsEvents";
 
 /**
  * Google Analytics 4 tag. Rendered only on Vercel production builds, so local
@@ -8,7 +9,9 @@ import { site } from "@/lib/site";
  * measurement (browser history events), which is on by default.
  */
 export function GoogleAnalytics() {
-  if (process.env.VERCEL_ENV !== "production") return null;
+  // The click listener is always mounted, but it sends nothing unless the tag
+  // below has defined window.gtag. That also lets it be tested locally.
+  if (process.env.VERCEL_ENV !== "production") return <AnalyticsEvents />;
 
   const id = site.gaMeasurementId;
 
@@ -21,6 +24,7 @@ export function GoogleAnalytics() {
       <Script id="ga4-init" strategy="afterInteractive">
         {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${id}');`}
       </Script>
+      <AnalyticsEvents />
     </>
   );
 }

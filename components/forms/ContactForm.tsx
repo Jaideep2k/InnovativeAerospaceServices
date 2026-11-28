@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import Honeypot from "@/components/forms/Honeypot";
+import { trackEvent } from "@/lib/analytics";
+import { looksAutomated } from "@/lib/spam";
 
 type Status = "idle" | "loading" | "success" | "error";
 
@@ -26,6 +28,8 @@ export default function ContactForm() {
         const data = await res.json().catch(() => null);
         throw new Error(data?.error ?? "Something went wrong sending your message.");
       }
+      // Bots also get a success response, so only count real people as leads.
+      if (!looksAutomated({ website: trap, startedAt })) trackEvent("contact_form_submit");
       setStatus("success");
     } catch (err) {
       setStatus("error");
