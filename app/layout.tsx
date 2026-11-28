@@ -8,6 +8,7 @@ import PageTransition from "@/components/motion/PageTransition";
 import MovedNotice from "@/components/ui/MovedNotice";
 import PhotoDrop from "@/components/dev/PhotoDrop";
 import { LocalBusinessJsonLd } from "@/components/seo/JsonLd";
+import { GoogleAnalytics } from "@/components/seo/GoogleAnalytics";
 import { site } from "@/lib/site";
 
 const raleway = Raleway({
@@ -59,6 +60,7 @@ export default function RootLayout({
           <Footer />
         </PageTransition>
         <MovedNotice />
+        <GoogleAnalytics />
         {/* Dev-only photo placement tool; never rendered in production builds. */}
         {process.env.NODE_ENV === "development" && <PhotoDrop />}
       </body>

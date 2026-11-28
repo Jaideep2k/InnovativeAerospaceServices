@@ -9,6 +9,11 @@ export const site = {
   phoneHref: "tel:+17787530250",
   domain: "iasavionics.ca",
   url: "https://iasavionics.ca",
+  /**
+   * GA4 property "iasavionics.ca - GA4", managed by IAS's social media
+   * marketer. Same ID the old WordPress site used, so history carries over.
+   */
+  gaMeasurementId: "G-DD6P1G1Y5F",
   aogEmail: "aog@iasavionics.ca",
   /** Laser marked wire orders and general inquiries (contact form) go here. */
   laserWireEmail: "kim@iasavionics.ca",
